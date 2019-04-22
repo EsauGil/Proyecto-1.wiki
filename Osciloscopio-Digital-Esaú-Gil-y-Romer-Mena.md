@@ -16,10 +16,23 @@ Prueba para el canal digital:
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20digital.jpg)
 
-Las salidas del circuito anterior van conectadas a las entradas del DEMOQE128 para ser procesadas. Las señales correspondientes a los canales analógicos son tomadas y pasan a través del conversor analógico digital para ser enviadas por el puerto serial mediante un protocolo de comunicación a la computadora y de allí ser procesadas para ser separadas por canales siguiendo el protocolo y los requerimientos de la aplicación realizada con Processing. 
+Las salidas del circuito anterior van conectadas a las entradas del DEMOQE128 para ser procesadas. Las señales correspondientes a los canales analógicos son tomadas y pasan a través del conversor analógico digital para ser enviadas por el puerto serial mediante un protocolo de comunicación a la computadora y de allí ser procesadas para ser separadas por canales siguiendo el protocolo y los requerimientos de la aplicación realizada con Processing.
+ 
+DEMOQE128 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/DEMOQE128%2BMC9S08QE128.png)
 
 En el caso de los canales digitales, al recibir valores decimales (entre 0 V y 3V) y tener que interpretarlos como cero (0) o uno (1), se asignó un valor para el cual se representaría el cero y otro para el 1. Luego, estos valores son enviados a través del puerto serial para su posterior desentramado y graficación en el osciloscopio en la aplicación realizada con Processing.
 
+Diagrama de bloques de la interfaz de comunicación serial:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Diagrama%20de%20bloques%20interfaz%20de%20comunicaci%C3%B3n%20Serial.JPG)
+
+
+
+Diagrama del conversor analógico digital del DEMOQE128:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Conversor%20ADC%20DEMOQE%20Diagrama%20Pines%20y%20diagrama%20de%20bloque.JPG)
 
 Protocolo de comunicación: 
 
