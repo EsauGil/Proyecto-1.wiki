@@ -23,7 +23,7 @@ El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotr
 
 Nuestra trama queda de la siguiente manera:
 
-1	CD1							0	CD2	   						0	L							0	L						
+						
 
 •	Los cuadros de arriba representan los 32 bits que forman los 4 bytes que contienen la información de los 4 canales de nuestro osciloscopio.
 
