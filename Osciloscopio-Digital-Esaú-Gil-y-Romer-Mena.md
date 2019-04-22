@@ -1,4 +1,4 @@
-Funcionamiento:
+# Funcionamiento:
 
 En la primera etapa tenemos el circuito de adquisición de nuestras señales, el cual consta de 4 canales, donde cada uno tiene las protecciones adecuadas para asegurarnos de que la señal que va a ser recibida por el DEMOQE128 para ser procesada esté entre 0 V y 3 V y garantizar así la protección de nuestro equipo y que no se vaya a dañar ante algún valor no deseado de voltaje.
 
@@ -34,7 +34,7 @@ Diagrama del conversor analógico digital del DEMOQE128:
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Conversor%20ADC%20DEMOQE%20Diagrama%20Pines%20y%20diagrama%20de%20bloque.JPG)
 
-Protocolo de comunicación: 
+## Protocolo de comunicación: 
 
 El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotros estamos usando su salida en configuración de 8 bits, de allí tuvimos que configurar una trama que nos permitiera obtener los 4 canales del osciloscopio, los 2 analógicos y los 2 digitales. En total, debimos enviar. A través del puerto serial 4 bytes los cuales iban a contener la información de los 4 canales. La configuración quedó de la siguiente manera:
 
@@ -80,7 +80,7 @@ Nuestra trama queda de la siguiente manera:
 
 •	Estos 8 bits corresponden al cuarto byte.
 
-Aplicación hecha con Processing: Interfaz gráfica:
+## Aplicación hecha con Processing: Interfaz gráfica:
 
 Una vez hemos enviado la información correspondiente a los 4 canales desde el DEMOQE128, esta es recibida a través del puerto serial de la computadora. 
 
