@@ -2,11 +2,19 @@ Funcionamiento:
 
 En la primera etapa tenemos el circuito de adquisición de nuestras señales, el cual consta de 4 canales, donde cada uno tiene las protecciones adecuadas para asegurarnos de que la señal que va a ser recibida por el DEMOQE128 para ser procesada esté entre 0 V y 3 V y garantizar así la protección de nuestro equipo y que no se vaya a dañar ante algún valor no deseado de voltaje.
 
-Aquí foto del circuito
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Circuito%20de%20acondicionamiento.jpg)
+
+Circuito de acondicionamiento
 
 Para las pruebas de este circuito, en el caso de los canales analógicos, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp, obteniéndose a la salida 1,5 Vdc+1,84 Vpp. Por otro lado, para los canales digitales, se utilizó como señal de prueba un pulso TTL y se obtuvo a la salida 1,72 V. Ambos resultados se corresponden con los esperados para las pruebas.
 
-Foto de las pruebas de los circuitos.
+Prueba para el canal analógico: 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20analogico.jpg)
+
+Prueba para el canal digital:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20digital.jpg)
 
 Las salidas del circuito anterior van conectadas a las entradas del DEMOQE128 para ser procesadas. Las señales correspondientes a los canales analógicos son tomadas y pasan a través del conversor analógico digital para ser enviadas por el puerto serial mediante un protocolo de comunicación a la computadora y de allí ser procesadas para ser separadas por canales siguiendo el protocolo y los requerimientos de la aplicación realizada con Processing. 
 
@@ -23,6 +31,7 @@ El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotr
 
 Nuestra trama queda de la siguiente manera:
 
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Trama.JPG)
 						
 
 •	Los cuadros de arriba representan los 32 bits que forman los 4 bytes que contienen la información de los 4 canales de nuestro osciloscopio.
