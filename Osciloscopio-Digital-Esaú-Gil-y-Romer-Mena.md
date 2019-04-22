@@ -1,0 +1,71 @@
+Funcionamiento:
+
+En la primera etapa tenemos el circuito de adquisición de nuestras señales, el cual consta de 4 canales, donde cada uno tiene las protecciones adecuadas para asegurarnos de que la señal que va a ser recibida por el DEMOQE128 para ser procesada esté entre 0 V y 3 V y garantizar así la protección de nuestro equipo y que no se vaya a dañar ante algún valor no deseado de voltaje.
+
+Aquí foto del circuito
+
+Para las pruebas de este circuito, en el caso de los canales analógicos, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp, obteniéndose a la salida 1,5 Vdc+1,84 Vpp. Por otro lado, para los canales digitales, se utilizó como señal de prueba un pulso TTL y se obtuvo a la salida 1,72 V. Ambos resultados se corresponden con los esperados para las pruebas.
+
+Foto de las pruebas de los circuitos.
+
+Las salidas del circuito anterior van conectadas a las entradas del DEMOQE128 para ser procesadas. Las señales correspondientes a los canales analógicos son tomadas y pasan a través del conversor analógico digital para ser enviadas por el puerto serial mediante un protocolo de comunicación a la computadora y de allí ser procesadas para ser separadas por canales siguiendo el protocolo y los requerimientos de la aplicación realizada con Processing. 
+
+En el caso de los canales digitales, al recibir valores decimales (entre 0 V y 3V) y tener que interpretarlos como cero (0) o uno (1), se asignó un valor para el cual se representaría el cero y otro para el 1. Luego, estos valores son enviados a través del puerto serial para su posterior desentramado y graficación en el osciloscopio en la aplicación realizada con Processing.
+
+
+Protocolo de comunicación: 
+
+El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotros estamos usando su salida en configuración de 8 bits, de allí tuvimos que configurar una trama que nos permitiera obtener los 4 canales del osciloscopio, los 2 analógicos y los 2 digitales. En total, debimos enviar. A través del puerto serial 4 bytes los cuales iban a contener la información de los 4 canales. La configuración quedó de la siguiente manera:
+
+32 bits, lo que equivale a 4 bytes.
+
+
+
+Nuestra trama queda de la siguiente manera:
+
+1	CD1							0	CD2	   						0	L							0	L						
+
+•	Los cuadros de arriba representan los 32 bits que forman los 4 bytes que contienen la información de los 4 canales de nuestro osciloscopio.
+
+•	El 1 indica el comienzo de la trama. Indica que es el primer byte y a partir de ahí se empiezan a concatenar los otros bytes para poder recibir la cadena en orden a través del puerto serial. 
+
+•	El cuadro rojo representa el bit del Canal Digital 1
+
+•	Los 6 cuadros amarillos oscuro representan los 6 bits más significativos del Canal Analógico 1.
+
+•	Estos 8 bits corresponden al primer byte.
+
+•	Le sigue un cero en el siguiente bit, lo que indica que este no es el primer byte así que se une en orden a la cadena.
+
+•	El cuadro morado representa al bit del Canal Digital 2
+
+•	Los 6 cuadros amarillos claros representan los 6 bits menos significativos del Canal Analógico 1.
+
+•	Estos 8 bits corresponden al primer byte.
+
+•	Luego sigue otro cero, el cual indica que no estamos ante el primer byte, y seguimos el orden.
+
+•	El siguiente cuadro, marcado con una L, indica que ese bit está libre, por lo cual, si hubiésemos querido, podíamos tener otro canal digital disponible.
+
+•	Los 6 cuadros de color verde oscuro representan los 6 bits más significativos del Canal Analógico 2.
+
+•	Estos 8 bits corresponden al tercer byte.
+
+•	Luego sigue otro cero, el cual indica que no estamos ante el primer byte, y seguimos el orden.
+
+•	El siguiente cuadro, marcado con una L, indica que ese bit está libre, por lo cual, si hubiésemos querido, podíamos tener otro canal digital disponible.
+•	Los 6 cuadros verde claro representan los 6 bits menos significativos del Canal Analógico 2.
+
+•	Estos 8 bits corresponden al cuarto byte.
+
+Aplicación hecha con Processing: Interfaz gráfica:
+
+Una vez hemos enviado la información correspondiente a los 4 canales desde el DEMOQE128, esta es recibida a través del puerto serial de la computadora. 
+
+Nuestra aplicación, realizada con Processing, recibe la información enviada a través del puerto serial por el DEMOQE128, el cual envía un byte a la vez, y para ello verifica que efectivamente el paquete que se vaya a mandar, se haya enviado y que quede el puerto serial libre para poder hacer el próximo envío de paquetes. 
+
+Una vez comienza a recibir datos la aplicación, a través del puerto serial, verifica que el primer bit del byte recibido sea un uno, es decir, que el número recibido sea mayor que 127 en formato binario, debe ser mayor que 10000000, cuando esa condición se cumple, se comienza a recibir la trama de datos y se colocan en orden los 4 byte recibidos.
+
+Tras la recepción de los datos, se realizan una serie de operaciones que permiten separar y agrupar el contenido de datos de cada canal del osciloscopio para su posterior graficación.
+
+Nuestro osciloscopio cuenta, como ya mencionamos, con dos canales analógicos y dos digitales. Cada uno de ellos cuenta con un botón selector, que lo activa y desactiva, y también con un botón Volt/Div, el cual varía la configuración del valor del voltaje por cada división en la pantalla en el eje Y. En este caso, será de tres escalas para cada canal: 1 V, 2 V y 5 V. Finalmente, también cuenta con un botón correspondiente al time/div, el cual varia la escala del eje X, correspondiente al eje del tiempo, en tres posiciones, Anotar la escala de tiempo:
