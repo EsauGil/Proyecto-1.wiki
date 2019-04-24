@@ -1,3 +1,13 @@
+
+Falta agregar:
+
+Esquemático del circuito de acondicionamiento
+
+Conversor de nivel, explicar el funcionamiento (es el circuito de acondicionamiento)
+
+Explicar en detalle el código del tratamiento de la se;al en procesing
+
+
 # Funcionamiento:
 
 En la primera etapa tenemos el circuito de adquisición de nuestras señales, el cual consta de 4 canales, donde cada uno tiene las protecciones adecuadas para asegurarnos de que la señal que va a ser recibida por el DEMOQE128 para ser procesada esté entre 0 V y 3 V y garantizar así la protección de nuestro equipo y que no se vaya a dañar ante algún valor no deseado de voltaje.
