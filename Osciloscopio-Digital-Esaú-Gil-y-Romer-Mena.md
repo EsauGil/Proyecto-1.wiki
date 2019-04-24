@@ -90,4 +90,25 @@ Una vez comienza a recibir datos la aplicación, a través del puerto serial, ve
 
 Tras la recepción de los datos, se realizan una serie de operaciones que permiten separar y agrupar el contenido de datos de cada canal del osciloscopio para su posterior graficación.
 
-Nuestro osciloscopio cuenta, como ya mencionamos, con dos canales analógicos y dos digitales. Cada uno de ellos cuenta con un botón selector, que lo activa y desactiva, y también con un botón Volt/Div, el cual varía la configuración del valor del voltaje por cada división en la pantalla en el eje Y. En este caso, será de tres escalas para cada canal: 1 V, 2 V y 5 V. Finalmente, también cuenta con un botón correspondiente al time/div, el cual varia la escala del eje X, correspondiente al eje del tiempo, en tres posiciones, Anotar la escala de tiempo:
+Nuestro osciloscopio cuenta, como ya mencionamos, con dos canales analógicos y dos digitales. Cada uno de ellos cuenta con un botón selector, que lo activa y desactiva, y también con un botón Volt/Div, el cual varía la configuración del valor del voltaje por cada división en la pantalla en el eje Y. En este caso, será de tres escalas para cada canal: 0.5 V, 1 V, 2 V y 5 V. Finalmente, también cuenta con un botón correspondiente al time/div, el cual varia la escala del eje X, correspondiente al eje del tiempo, en cinco posiciones: 500 us, 1 ms, 5 ms,10 ms y 50 ms.
+
+Resultados obtenidos:
+
+En las siguientes imágenes podemos verificar los resultados obtenidos y el funcionamiento del osciloscopio:
+
+Canales analógicos, onda senoidal 160 hz: 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/CHA_160Hz.JPG)
+
+Canales analógicos, onda cuadrada 172 hz: 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/CHA_172Hz.JPG)
+
+Canales analógicos, onda triangular 55 hz: 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/CHA_55Hz.JPG)
+
+
+
+
+    
