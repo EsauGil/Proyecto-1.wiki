@@ -108,6 +108,23 @@ Canales analógicos, onda triangular 55 hz:
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/CHA_55Hz.JPG)
 
+Canales analógicos, prueba de alta frecuencia 16.38 khz, onda senoidal:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/CHA_16.38kHz.JPG) 
+
+
+Canales analógicos, prueba antiliasing 6.07 khz
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/antiliasing_6.07kHz.JPG)
+
+Prueba para dos puntos 880 hz:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/prueba_2%20puntos_880hz.JPG)
+
+Canales digitales, onda a 55 hz:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/CHD_55Hz.JPG)
+
 
 
 
