@@ -31,9 +31,12 @@ A continuación, el circuito esquemático y la simulación del circuito regulado
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V.JPG)
 
+
 Circuito regulador. Esquemático. 
 
+
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V%20con%20osciloscopio.JPG)
+
 
 Circuito regulador. Esquemático y voltaje obtenido a la salida:
 
