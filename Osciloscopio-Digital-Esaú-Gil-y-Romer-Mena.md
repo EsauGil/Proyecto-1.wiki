@@ -27,6 +27,17 @@ Para las pruebas de este circuito, en el caso de los canales analógicos, se uti
 
 Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un Lm 2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM 324 y 7404, que tratan las señales de los canales analogicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
 
+A continuación, el circuito esquemático y la simulación del circuito regulador:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V.JPG)
+
+Circuito regulador. Esquemático. 
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V%20con%20osciloscopio.JPG)
+
+Circuito regulador. Esquemático y voltaje obtenido a la salida:
+
+
 Luego, tenemos la sección del circuito donde se tratan o se adquieren las señales analógicas. El circuito integrado encargado de ello es el LM324, del cual se toman dos de sus entradas y dos de sus salidas para obtener ambos canales analógicos. La configuración de este circuito, con una resistencia de 200Ω y un diodo BZX55C en cada una de las dos salidas del LM324 empleadas, busca garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
 
 
