@@ -45,7 +45,7 @@ Circuito regulador. Esquemático y voltaje obtenido a la salida
 
 Como voltaje de entrada se utilizó una fuente de 7 VDC, mismo valor que se utilizó en el laboratorio al realizar el montaje. 
 
-El archivo para la simulación en Multisim 12 del circuito regulador puede obtenerse [aquí](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205v.ms12):
+El archivo para la simulación en Multisim 12 del circuito regulador puede obtenerse [aquí](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205v.ms12).
 
 ## Canales analógicos:
 
@@ -68,6 +68,9 @@ En la siguiente imagen podemos ver el resultado de las pruebas realizadas al mon
 Prueba para el canal analógico: 
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20analogico.jpg)
+
+El archivo para la simulación en Multisim 12 del circuito para los canales analógicos puede obtenerse [aquí.](https://github.com/EsauGil/Proyecto-1/blob/master/Canales%20analogicos.ms12).
+
 
 ## Canales digitales:
 
