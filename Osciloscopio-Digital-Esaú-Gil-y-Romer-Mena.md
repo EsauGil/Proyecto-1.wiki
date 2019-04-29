@@ -1,8 +1,10 @@
 
 # Osciloscopio Digital:
 
-Por: Esaú Gil 08-10436
-     Romer Mena 12- 10254
+Por: 
+
+Esaú Gil 08-10436
+Romer Mena 12- 10254
 
 Falta agregar:
 
@@ -22,6 +24,13 @@ En la primera etapa tenemos el circuito de adquisición de nuestras señales, el
 Circuito de acondicionamiento
 
 Para las pruebas de este circuito, en el caso de los canales analógicos, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp, obteniéndose a la salida 1,5 Vdc+1,84 Vpp. Por otro lado, para los canales digitales, se utilizó como señal de prueba un pulso TTL y se obtuvo a la salida 1,72 V. Ambos resultados se corresponden con los esperados para las pruebas.
+
+Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un Lm 2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM 324 y 7404, que tratan las señales de los canales analogicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
+
+Luego, tenemos la sección del circuito donde se tratan o se adquieren las señales analógicas. El circuito integrado encargado de ello es el LM324, del cual se toman dos de sus entradas y dos de sus salidas para obtener ambos canales analógicos. La configuración de este circuito, con una resistencia de 200Ω y un diodo BZX55C en cada una de las dos salidas del LM324 empleadas, busca garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
+
+
+
 
 Prueba para el canal analógico: 
 
