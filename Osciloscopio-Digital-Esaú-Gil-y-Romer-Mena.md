@@ -18,7 +18,13 @@ Circuito de acondicionamiento montaje
 
 ## Circuito regulador a 5V:
 
-Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un Lm 2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM 324 y 7404, que tratan las señales de los canales analógicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
+Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un LM2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM324 y 7404, que tratan las señales de los canales analógicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
+
+Esquemático del LM2940 N:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/LM2940-N.png)
+
+Imagen fuente: tij.co.jp
 
 A continuación, el circuito esquemático y la simulación del circuito regulador:
 
@@ -41,6 +47,12 @@ El archivo para la simulación en Multisim 12 del circuito regulador puede obten
 ## Canales analógicos:
 
 Luego, tenemos la sección del circuito donde se tratan o se adquieren las señales analógicas. El circuito integrado encargado de ello es el LM324, del cual se toman dos de sus entradas y dos de sus salidas para obtener ambos canales analógicos. La configuración de este circuito, con una resistencia de 200Ω y un diodo BZX55C en cada una de las dos salidas del LM324 empleadas, busca garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
+
+Diagrama de pines del LM324:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Diagrama%20de%20pines%20lm324.jpg)
+
+Imagen fuente: electronicoscaldas.com
 
  A continuación, el circuito esquemático para los canales analógicos:
 
@@ -65,7 +77,14 @@ Prueba para el canal analógico:
 
 ## Canales digitales:
 
-El tercer bloque de nuestro circuito de adquisición es el correspondiente a los canales digitales del osciloscopio. El integrado empleado para este segmento es el 7404, el cual es un negador. De él se tomaron dos entradas y dos salidas. Luego se le colocó una doble protección a cada canal, dadas por el divisor de voltaje entre las resistencias 15kΩ y 22kΩ y la resistencia de 200Ω y el diodo BZX55C para garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
+El tercer bloque de nuestro circuito de adquisición es el correspondiente a los canales digitales del osciloscopio. El integrado empleado para este segmento es el 7404, el cual es una compuerta lógica. De él se tomaron dos entradas y dos salidas. Luego se le colocó una doble protección a cada canal, dadas por el divisor de voltaje entre las resistencias 15kΩ y 22kΩ y la resistencia de 200Ω y el diodo BZX55C para garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
+
+Diagrama de pines del 7404:
+
+![](https://github.com/EsauGil/Proyecto-1/blob/master/Diagrama%20de%20pines%207404.PNG)
+
+Imagen fuente: aprendizdetecnologo.com
+
 
 A continuación, el circuito esquemático para los canales digitales:
 
