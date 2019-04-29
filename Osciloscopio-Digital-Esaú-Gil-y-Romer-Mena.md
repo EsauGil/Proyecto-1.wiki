@@ -63,13 +63,13 @@ Circuito esquemático - canales analógicos. Resultados obtenidos en la simulaci
 
 Importante destacar que, como señal de entrada, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp a 40 hz.
 
+El archivo para la simulación en Multisim 12 del circuito para los canales analógicos puede obtenerse [aquí.](https://github.com/EsauGil/Proyecto-1/blob/master/Canales%20analogicos.ms12).
+
 En la siguiente imagen podemos ver el resultado de las pruebas realizadas al montaje del circuito para los canales analógicos en el laboratorio. De igual forma se utilizó, como señal de entrada, una señal senoidal de 1,5 Vdc+2.04 Vpp a 40 hz.
 
 Prueba para el canal analógico: 
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20analogico.jpg)
-
-El archivo para la simulación en Multisim 12 del circuito para los canales analógicos puede obtenerse [aquí.](https://github.com/EsauGil/Proyecto-1/blob/master/Canales%20analogicos.ms12).
 
 
 ## Canales digitales:
@@ -87,6 +87,8 @@ Circuito esquemático - canales digitales
 Circuito esquemático - canales digitales. Resultados obtenidos en la simulación
 
 Importante destacar que, como señal de entrada, se utilizó una señal cuadrada de 10 Vpp y 40 Hz.
+
+El archivo para la simulación en Multisim 12 del circuito para los canales digitales puede obtenerse [aquí](https://github.com/EsauGil/Proyecto-1/blob/master/Canales%20digitales.ms12).
 
 En la siguiente imagen podemos ver el resultado de las pruebas realizadas al montaje del circuito para los canales digitales en el laboratorio. De igual forma se utilizó, como señal de entrada, una señal cuadrada de 10 Vpp y 40 Hz.
 
