@@ -1,4 +1,9 @@
 
+Osciloscopio Digital:
+
+Por: Esaú Gil 08-10436
+     Romer Mena 12- 10254
+
 Falta agregar:
 
 Esquemático del circuito de acondicionamiento
@@ -99,6 +104,12 @@ Nuestra aplicación, realizada con Processing, recibe la información enviada a 
 Una vez comienza a recibir datos la aplicación, a través del puerto serial, verifica que el primer bit del byte recibido sea un uno, es decir, que el número recibido sea mayor que 127 en formato binario, debe ser mayor que 10000000, cuando esa condición se cumple, se comienza a recibir la trama de datos y se colocan en orden los 4 byte recibidos.
 
 Tras la recepción de los datos, se realizan una serie de operaciones que permiten separar y agrupar el contenido de datos de cada canal del osciloscopio para su posterior graficación.
+
+Para la adquisición de data en processing, al principio se definió un buffer de 400 bytes, lo que hace funcionar a la función SerialEvent(), la cual trabaja como interrupción entre cada vez que se haya llenado 400 bytes en el buffer definido. Al inicio, cuando el buffer se llena por primera vez y se entra a esta función, se usa un do - while para poder definir la cabecera de la trama (que el byte actual sea mayor a 127 o 01111112), cuando se cumple  esta condición, dicho byte es guardado en una variable auxiliar y se toman los siguientes 3 bytes para poder tener una trama completa de datos.
+
+Luego de esto, se prosigue a la función de Desempaquetado(), la cual se encargar de extraer los paquetes de datos de esos 4 bytes (los 8 bits de cada uno de los 4 bytes) y obtener así la data para los valores de los canales analógicos y digitales, esto se realiza por medio del uso de operaciones lógicas: shifts (<<  o  >>), and (&) y or (|) y de operaciones matemáticas de multiplicación o división por una constante para escalar de manera correcta la data adquirida. Luego de esto la data para cada canal se guarda en un su respectivo arreglo de 1000 posiciones y se le suma +1 a una variable contadora, que sirve para ir llenando el arreglo para cada canal.
+
+El proceso de adquisición de data y de desempaquetado se realiza unas 1000 veces y al llegar al 1000, una variable usada como flag se activa y se detiene la recepción de data para imprimir los arreglos de data obtenidos si alguno de estos canales se encuentra activado, luego de eso, se reinicia el contador de los arreglos a 0 y se habilita la recepción de data a través del puerto serial, se limpia el buffer  y se repite el proceso.
 
 Nuestro osciloscopio cuenta, como ya mencionamos, con dos canales analógicos y dos digitales. Cada uno de ellos cuenta con un botón selector, que lo activa y desactiva, y también con un botón Volt/Div, el cual varía la configuración del valor del voltaje por cada división en la pantalla en el eje Y. En este caso, será de tres escalas para cada canal: 0.5 V, 1 V, 2 V y 5 V. Finalmente, también cuenta con un botón correspondiente al time/div, el cual varia la escala del eje X, correspondiente al eje del tiempo, en cinco posiciones: 500 us, 1 ms, 5 ms,10 ms y 50 ms.
 
