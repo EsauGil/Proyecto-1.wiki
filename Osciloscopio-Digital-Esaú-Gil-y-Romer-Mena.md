@@ -17,13 +17,13 @@ Explicar en detalle el código del tratamiento de la se;al en procesing
 
 # Funcionamiento:
 
+# Circuito de adquisición:
+
 En la primera etapa tenemos el circuito de adquisición de nuestras señales, el cual consta de 4 canales, donde cada uno tiene las protecciones adecuadas para asegurarnos de que la señal que va a ser recibida por el DEMOQE128 para ser procesada esté entre 0 V y 3 V y garantizar así la protección de nuestro equipo y que no se vaya a dañar ante algún valor no deseado de voltaje.
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Circuito%20de%20acondicionamiento.jpg)
 
 Circuito de acondicionamiento
-
-Para las pruebas de este circuito, en el caso de los canales analógicos, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp, obteniéndose a la salida 1,5 Vdc+1,84 Vpp. Por otro lado, para los canales digitales, se utilizó como señal de prueba un pulso TTL y se obtuvo a la salida 1,72 V. Ambos resultados se corresponden con los esperados para las pruebas.
 
 Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un Lm 2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM 324 y 7404, que tratan las señales de los canales analógicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
 
@@ -56,9 +56,9 @@ Circuito esquemático - canales analógicos
 
 Circuito esquemático - canales analógicos. Resultados obtenidos en la simulación.
 
-Importante destacar que, como señal de entrada, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp.
+Importante destacar que, como señal de entrada, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp a 40 hz.
 
-En la siguiente imagen podemos ver el resultado de las pruebas realizadas al montaje del circuito para los canales analógicos en el laboratorio. De igual forma se utilizó, como señal de entrada, una señal senoidal de 1,5 Vdc+2.04 Vpp.
+En la siguiente imagen podemos ver el resultado de las pruebas realizadas al montaje del circuito para los canales analógicos en el laboratorio. De igual forma se utilizó, como señal de entrada, una señal senoidal de 1,5 Vdc+2.04 Vpp a 40 hz.
 
 Prueba para el canal analógico: 
 
