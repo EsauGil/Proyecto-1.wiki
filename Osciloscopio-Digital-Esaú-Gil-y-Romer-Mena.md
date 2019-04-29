@@ -6,15 +6,6 @@ Por:
 Esaú Gil 08-10436
 Romer Mena 12- 10254
 
-Falta agregar:
-
-Esquemático del circuito de acondicionamiento
-
-Conversor de nivel, explicar el funcionamiento (es el circuito de acondicionamiento)
-
-Explicar en detalle el código del tratamiento de la se;al en procesing
-
-
 # Funcionamiento:
 
 # Circuito de adquisición:
@@ -100,7 +91,15 @@ Como se puede observar, tanto para el caso de los canales analógicos, como para
 
 Este circuito de adquisición funciona como un conversor bipolar a unipolar, lo que hace que las señales recibidas estén en un rango de voltaje que va entre 0 V y 3 V continuos, colocando el cero en 1,5 V, y en el caso de los canales analógicos, este cero es obtenido a través del offsett que se le coloca a la señal de entrada. 
 
+# Programación del DEMOQE128: 
+
 Las salidas del circuito anterior van conectadas a las entradas del DEMOQE128 para ser procesadas. Las señales correspondientes a los canales analógicos son tomadas y pasan a través del conversor analógico digital para ser enviadas por el puerto serial mediante un protocolo de comunicación a la computadora y de allí ser procesadas para ser separadas por canales siguiendo el protocolo y los requerimientos de la aplicación realizada con Processing.
+
+Los archivos de la programación del DEMOQE128 realizados en Codewarrior pueden obtenerse en los siguientes enlaces:
+
+[main.c](https://github.com/EsauGil/Proyecto-1/blob/master/main.c)
+
+[Event.c](https://github.com/EsauGil/Proyecto-1/blob/master/Events.c)
  
 DEMOQE128 
 
@@ -182,7 +181,9 @@ El proceso de adquisición de data y de desempaquetado se realiza unas 1000 vece
 
 Nuestro osciloscopio cuenta, como ya mencionamos, con dos canales analógicos y dos digitales. Cada uno de ellos cuenta con un botón selector, que lo activa y desactiva, y también con un botón Volt/Div, el cual varía la configuración del valor del voltaje por cada división en la pantalla en el eje Y. En este caso, será de tres escalas para cada canal: 0.5 V, 1 V, 2 V y 5 V. Finalmente, también cuenta con un botón correspondiente al time/div, el cual varia la escala del eje X, correspondiente al eje del tiempo, en cinco posiciones: 500 us, 1 ms, 5 ms,10 ms y 50 ms.
 
-Resultados obtenidos:
+El código de programación del osciloscopio realizado en Processing puede obtenerse [aquí](https://github.com/EsauGil/Proyecto-1/blob/master/Test_Final_Osciloscopio.pde).
+
+## Resultados obtenidos:
 
 En las siguientes imágenes podemos verificar los resultados obtenidos y el funcionamiento del osciloscopio:
 
