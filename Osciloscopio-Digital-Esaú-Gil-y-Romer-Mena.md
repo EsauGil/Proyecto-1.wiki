@@ -23,7 +23,9 @@ En la primera etapa tenemos el circuito de adquisición de nuestras señales, el
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Circuito%20de%20acondicionamiento.jpg)
 
-Circuito de acondicionamiento
+Circuito de acondicionamiento montaje
+
+## Circuito regulador a 5V:
 
 Este circuito de acondicionamiento consta de un circuito regulador de 5V, el cual viene dado por un Lm 2940-5, el cual puede ser alimentado con un voltaje DC de hasta 26 V. Su implementación se debe a que no contábamos con una fuente que nos permitiera alimentar alimentar los integrados LM 324 y 7404, que tratan las señales de los canales analógicos y digitales, respectivamente, los cuales se alimentan con un VCC de 5V.
 
@@ -32,17 +34,20 @@ A continuación, el circuito esquemático y la simulación del circuito regulado
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V.JPG)
 
 
-Circuito regulador. Esquemático. 
+Circuito regulador. Esquemático 
 
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205V%20con%20osciloscopio.JPG)
 
 
+Circuito regulador. Esquemático y voltaje obtenido a la salida
 
-Circuito regulador. Esquemático y voltaje obtenido a la salida.
 
 Como voltaje de entrada se utilizó una fuente de 7 VDC, mismo valor que se utilizó en el laboratorio al realizar el montaje. 
 
+El archivo para la simulación en Multisim 12 del circuito regulador puede obtenerse [aquí](https://github.com/EsauGil/Proyecto-1/blob/master/Regulador%205v.ms12):
+
+## Canales analógicos:
 
 Luego, tenemos la sección del circuito donde se tratan o se adquieren las señales analógicas. El circuito integrado encargado de ello es el LM324, del cual se toman dos de sus entradas y dos de sus salidas para obtener ambos canales analógicos. La configuración de este circuito, con una resistencia de 200Ω y un diodo BZX55C en cada una de las dos salidas del LM324 empleadas, busca garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
 
@@ -54,7 +59,7 @@ Circuito esquemático - canales analógicos
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Circuito%20canales%20analogicos%20con%20osciloscopio.JPG)
 
-Circuito esquemático - canales analógicos. Resultados obtenidos en la simulación.
+Circuito esquemático - canales analógicos. Resultados obtenidos en la simulación
 
 Importante destacar que, como señal de entrada, se utilizó una señal senoidal de 1,5 Vdc+2.04 Vpp a 40 hz.
 
@@ -64,6 +69,7 @@ Prueba para el canal analógico:
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20analogico.jpg)
 
+## Canales digitales:
 
 El tercer bloque de nuestro circuito de adquisición es el correspondiente a los canales digitales del osciloscopio. El integrado empleado para este segmento es el 7404, el cual es un negador. De él se tomaron dos entradas y dos salidas. Luego se le colocó una doble protección a cada canal, dadas por el divisor de voltaje entre las resistencias 15kΩ y 22kΩ y la resistencia de 200Ω y el diodo BZX55C para garantizar que las señales que se obtengan estén entre 0 y 3V, siendo 3V el mayor voltaje que pueden recibir las entradas del DEMOQE128, y así no dañar el DEMOQE128 por alguna carga mayor a la que pueda soportar.
 
@@ -75,7 +81,7 @@ Circuito esquemático - canales digitales
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Circuito%20canales%20digitales%20con%20osciloscopio.JPG)
 
-Circuito esquemático - canales digitales. Resultados obtenidos en la simulación.
+Circuito esquemático - canales digitales. Resultados obtenidos en la simulación
 
 Importante destacar que, como señal de entrada, se utilizó una señal cuadrada de 10 Vpp y 40 Hz.
 
@@ -85,7 +91,7 @@ Prueba para el canal digital:
 
 ![](https://github.com/EsauGil/Proyecto-1/blob/master/Prueba%20canal%20digital.jpg)
 
-Como se puede observar, tanto para el caso de los canales analogicos, como para los canales digitales, los resultados obtenidos fueron similares a los obtenidos en las simulaciones, es decir, se corresponden con los esperados.
+Como se puede observar, tanto para el caso de los canales analógicos, como para los canales digitales, los resultados obtenidos fueron similares a los obtenidos en las simulaciones, es decir, se corresponden con los esperados.
 
 Este circuito de adquisición funciona como un conversor bipolar a unipolar, lo que hace que las señales recibidas estén en un rango de voltaje que va entre 0 V y 3 V continuos, colocando el cero en 1,5 V, y en el caso de los canales analógicos, este cero es obtenido a través del offsett que se le coloca a la señal de entrada. 
 
