@@ -138,7 +138,7 @@ Diagrama del conversor analógico digital del DEMOQE128:
 
 # Protocolo de comunicación: 
 
-El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotros estamos usando su salida en configuración de 8 bits, de allí tuvimos que configurar una trama que nos permitiera obtener los 4 canales del osciloscopio, los 2 analógicos y los 2 digitales. En total, debimos enviar. A través del puerto serial 4 bytes los cuales iban a contener la información de los 4 canales. La configuración quedó de la siguiente manera:
+El conversor analógico digital del DEMOQE128 es de 12 bits, sin embargo, nosotros estamos usando su salida en configuración de 8 bits, de allí tuvimos que configurar una trama que nos permitiera obtener los 4 canales del osciloscopio, los 2 analógicos y los 2 digitales. En total, debimos enviar, a través del puerto serial, 4 bytes los cuales iban a contener la información de los 4 canales. La frecuencia de muestreo empleada para hacer el envío de esos datos es de 2kHz (0.5ms), que sería nuestra tasa de muestreo. La configuración quedó de la siguiente manera:
 
 32 bits, lo que equivale a 4 bytes.
 
